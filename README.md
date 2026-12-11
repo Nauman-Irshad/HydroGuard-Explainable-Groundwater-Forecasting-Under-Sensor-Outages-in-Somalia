@@ -97,3 +97,9 @@ python server.py
 ```
 
 Visit http://127.0.0.1:8000. The dashboard includes 45 saved experiments, 9,165 held-out forecasts, selectable model/horizon/outage, interval chart, paginated records, CSV exports, feature importance, literature comparison and the workflow image. The API executes trusted notebook cells to retrain the same five models on synthetic or user-provided daily groundwater data (date,depth_m). The server is local-only; no hosted backend has been deployed. Saved data is synthetic, not Somalia field measurements.
+
+### Standalone HTML
+
+Download [HydroGuard_Dashboard.html](HydroGuard_Dashboard.html) and open it directly in a browser. It embeds all saved forecast records, metrics, history, feature importance, literature comparison and workflow image. No internet is required for the dashboard itself. Fresh training requires running the local server and opening its index page.
+
+Validation: all 45 saved-result filter combinations passed JavaScript DOM-stub tests (9,165 forecast records). The notebook training path was locally exercised twice, with generated data and with the generated CSV passed through the upload configuration; both returned 45 experiments. Full browser rendering and HTTP end-to-end testing are not claimed.
