@@ -1,3 +1,3 @@
-# Synthetic software test
+# Executed synthetic demonstration
 
-The metrics CSV is the actual output from a completed 18-cell local notebook run with DATA_MODE=synthetic_test, seed 42, no climate covariates. It contains 45 rows. These are not empirical Somalia research findings. Run the notebook to regenerate all predictions, plots, screening examples, permutation importances, related work and manifest.
+All 18 notebook cells have saved outputs, including data-quality tables, plots, performance comparisons, forecast intervals, permutation importance, related-work comparison and workflow. See [executed notebook](../HydroGuard_Somalia.ipynb). The CSV files are exported from the same completed local Jupyter run. These are synthetic software-test results, not real Somali groundwater observations or validated research findings.

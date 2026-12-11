@@ -34,9 +34,15 @@ During drought, groundwater monitoring stations may lose readings because of equ
 
 **No real groundwater station records are included.** Direct downloads were unavailable in the execution environment; FAO requests a download form. Public access does not imply unrestricted redistribution. See [data instructions](data/README.md). The synthetic CSV is not measured data from Somalia and has no real location.
 
+## View the executed notebook
+
+[Open the notebook with all 18 executed cell outputs, tables and graphs](HydroGuard_Somalia.ipynb). The committed notebook defaults to the synthetic demonstration so it can run immediately; switch Cell 02 to real mode for a licensed field dataset. Outputs are synthetic software-test results, not Somalia observations.
+
+Additional exports: [metrics](results/synthetic_metrics.csv), [permutation importance](results/synthetic_importance.csv), [screening examples](results/synthetic_screening_examples.csv), [related-work comparison](results/related_work.csv).
+
 ## Reproduce
 
-Open the notebook in Colab and run its 18 numbered code cells in order. For a quick offline demonstration set `DATA_MODE = 'synthetic_test'` in Cell 02. Real-data mode is the default; upload one station CSV/XLSX, inspect sensor metadata and configure Cell 02 before rerunning Cells 02–04. For local Python:
+Open the notebook in Colab and run its 18 numbered code cells in order. For a quick offline demonstration set `DATA_MODE = 'synthetic_test'` in Cell 02. For real-data mode, set `DATA_MODE = 'real'`; upload one station CSV/XLSX, inspect sensor metadata and configure Cell 02 before rerunning Cells 02–04. For local Python:
 
 ```bash
 pip install -r requirements.txt
