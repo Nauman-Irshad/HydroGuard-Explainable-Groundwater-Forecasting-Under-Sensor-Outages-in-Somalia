@@ -85,3 +85,15 @@ Cell 16 includes qualitative comparisons; numerical scores across different data
 Acquire licensed real groundwater records, repeat experiments across independent wells and multiple outage seeds, consider change-from-last-observation targets or trend-extrapolating models, and validate alert thresholds with hydrologists. The training 90th-percentile depth threshold is an experimental screening proxy, not a hydrological drought definition. Missing data can be informative and simulated outages may not match field conditions. No drinking-water quality, pumping capacity, or community-level water supply is inferred from this model.
 
 Independent prototype relevant to humanitarian water research; not an official Samawada product or peer-reviewed publication.
+
+
+## Interactive research dashboard
+
+Open [index.html](index.html) from a local clone (saved-results mode), or start the Python backend for real model execution:
+
+```bash
+pip install -r requirements.txt
+python server.py
+```
+
+Visit http://127.0.0.1:8000. The dashboard includes 45 saved experiments, 9,165 held-out forecasts, selectable model/horizon/outage, interval chart, paginated records, CSV exports, feature importance, literature comparison and the workflow image. The API executes trusted notebook cells to retrain the same five models on synthetic or user-provided daily groundwater data (date,depth_m). The server is local-only; no hosted backend has been deployed. Saved data is synthetic, not Somalia field measurements.
