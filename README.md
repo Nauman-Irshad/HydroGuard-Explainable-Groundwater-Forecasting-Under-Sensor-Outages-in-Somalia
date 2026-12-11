@@ -103,3 +103,7 @@ Visit http://127.0.0.1:8000. The dashboard includes 45 saved experiments, 9,165 
 Download [HydroGuard_Dashboard.html](HydroGuard_Dashboard.html) and open it directly in a browser. It embeds all saved forecast records, metrics, history, feature importance, literature comparison and workflow image. No internet is required for the dashboard itself. Fresh training requires running the local server and opening its index page.
 
 Validation: all 45 saved-result filter combinations passed JavaScript DOM-stub tests (9,165 forecast records). The notebook training path was locally exercised twice, with generated data and with the generated CSV passed through the upload configuration; both returned 45 experiments. Full browser rendering and HTTP end-to-end testing are not claimed.
+
+## Hosted deployment
+
+Render free Python web service: build `pip install -r requirements.txt`; start `python server.py --host 0.0.0.0`; health `/api/health`. The server uses the platform PORT environment variable. Hosted CSV uploads travel to the remote backend; use only public, authorized, non-sensitive observations. Hosted row/date-span limit: 2,500. Free instance may sleep or be resource-limited; local execution remains available.

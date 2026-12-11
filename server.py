@@ -30,13 +30,13 @@ def benchmark(mode, csv_text=None, confirmed=False):
         frame = pd.read_csv(io.StringIO(csv_text))
         if list(frame.columns) != ["date", "depth_m"]:
             raise ValueError("Use exactly two columns: date,depth_m.")
-        if len(frame) > 12000:
-            raise ValueError("Maximum 12,000 CSV rows.")
+        if len(frame) > (2500 if os.environ.get("RENDER") else 12000):
+            raise ValueError("CSV exceeds the server row limit (2,500 hosted; 12,000 local).")
         dates = pd.to_datetime(frame.date, errors="coerce", utc=True)
         if dates.isna().any():
             raise ValueError("Invalid date value.")
-        if (dates.max() - dates.min()).days > 12000:
-            raise ValueError("Date span exceeds 12,000 days.")
+        if (dates.max() - dates.min()).days > (2500 if os.environ.get("RENDER") else 12000):
+            raise ValueError("Date span exceeds server limit (2,500 hosted; 12,000 local).")
         # Guard against silent coercion of unexpected textual values.
         values = pd.to_numeric(frame.depth_m, errors="coerce")
         if (frame.depth_m.notna() & values.isna()).any():
@@ -136,7 +136,8 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     import argparse
     p=argparse.ArgumentParser()
-    p.add_argument("--port",type=int,default=8000)
+    p.add_argument("--port",type=int,default=int(os.environ.get("PORT","8000")))
+    p.add_argument("--host",default="127.0.0.1")
     args=p.parse_args()
     print(f"HydroGuard: http://127.0.0.1:{args.port}")
-    ThreadingHTTPServer(("127.0.0.1",args.port),Handler).serve_forever()
+    ThreadingHTTPServer((args.host,args.port),Handler).serve_forever()
