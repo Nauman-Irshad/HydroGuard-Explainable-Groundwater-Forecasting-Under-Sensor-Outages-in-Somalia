@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+scikit-learn==1.8.0
+requests
+ipython
+openpyxl
+xlrd

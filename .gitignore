@@ -1,0 +1,5 @@
+__pycache__/
+.ipynb_checkpoints/
+hydroguard_results/
+hydroguard_outputs.zip
+data/raw/
