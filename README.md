@@ -89,6 +89,8 @@ Independent prototype relevant to humanitarian water research; not an official S
 
 ## Interactive research dashboard
 
+[Open HydroGuard on GitHub Pages](https://nauman-irshad.github.io/HydroGuard-Explainable-Groundwater-Forecasting-Under-Sensor-Outages-in-Somalia/) (requires Pages configured for main / root). GitHub Pages serves the saved-results dashboard; fresh training requires Colab or a local Python runtime.
+
 Open [index.html](index.html) from a local clone (saved-results mode), or start the Python backend for real model execution:
 
 ```bash
